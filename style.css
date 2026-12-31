@@ -106,3 +106,13 @@ dialog[open] { display: flex; flex-direction: column; }
 .voices { display: flex; gap: 10px; margin: 12px 0 4px; }
 .speak { flex: 1; min-height: 54px; padding: 0 8px; border-radius: 27px; background: var(--my); color: var(--my-ink); font-weight: 700; }
 .speak.sub { background: var(--surface); color: var(--ink); border: 1px solid var(--muted); font-weight: 400; }
+.sheet span:lang(my) { display: block; font-weight: 400; }
+.sheet .btn { flex-direction: column; padding: 6px 18px; text-decoration: none; }
+.sheet .btn span:lang(my) { font-size: 14px; line-height: 1.6; }
+.guide { margin: 0 0 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--ground); }
+.guide summary { padding: 12px 14px; font-weight: 700; cursor: pointer; }
+.guide ol { margin: 0; padding: 0 14px 0 34px; }
+.guide li { margin-bottom: 16px; }
+.guide li span:lang(my) { color: var(--muted); }
+.guide .btn { margin: 10px 0 0; }
+.guide .warn { margin: 0; padding: 12px 14px; border-top: 1px solid var(--line); font-weight: 700; }

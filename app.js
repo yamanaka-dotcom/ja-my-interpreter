@@ -283,6 +283,7 @@
     $('key').value = ''; $('key-msg').textContent = '';
     $('key-state').textContent = Gemini.hasKey() ? 'キーは登録済みです。' : 'はじめに、Geminiの APIキーを登録してください。';
     $('key-delete').hidden = $('key-close').hidden = !Gemini.hasKey();
+    $('guide').open = !Gemini.hasKey();
     if (!$('settings').open) $('settings').showModal();
   }
   $('open-settings').onclick = function () { if (state === 'idle') openSettings(); };

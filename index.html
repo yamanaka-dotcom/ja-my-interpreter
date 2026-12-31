@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <nav aria-label="機能">
@@ -97,19 +97,40 @@
   <form class="sheet" id="key-form" autocomplete="off">
     <h1 id="settings-title">設定</h1>
     <p id="key-state"></p>
+    <details class="guide" id="guide">
+      <summary>はじめての登録のしかた<span lang="my">ပထမဆုံးအကြိမ် မှတ်ပုံတင်နည်း</span></summary>
+      <ol>
+        <li>iPhoneは、先にこのアプリを「ホーム画面に追加」して、そのアイコンから開く。Androidは、そのまま次へ。
+          <span lang="my">iPhone ဖြစ်လျှင် ဤအက်ပ်ကို ပင်မမျက်နှာပြင် (Home Screen) သို့ အရင်ထည့်ပြီး ထိုအိုင်ကွန်မှ ဖွင့်ပါ။ Android ဖြစ်လျှင် နောက်တစ်ဆင့်သို့ သွားပါ။</span></li>
+        <li>下のボタンでGoogleのページを開き、自分のGoogleアカウントでログインする。
+          <span lang="my">အောက်က ခလုတ်ကို နှိပ်ပြီး Google စာမျက်နှာကို ဖွင့်ပါ။ ကိုယ်ပိုင် Google အကောင့်ဖြင့် ဝင်ပါ။</span><a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a></li>
+        <li>はじめてのときは、利用規約を読んで同意する。
+          <span lang="my">ပထမဆုံးအကြိမ် ဖြစ်လျှင် စည်းမျဉ်းစည်းကမ်းများကို ဖတ်ပြီး သဘောတူပါ။</span></li>
+        <li>一覧にあるキーを押す。キーがなければ「APIキーを作成（Create API key）」を押して作る。
+          <span lang="my">စာရင်းထဲက API key ကို နှိပ်ပါ။ API key မရှိလျှင် “Create API key” ကို နှိပ်ပြီး ဖန်တီးပါ။</span></li>
+        <li>「APIキー」の右の、四角が2つ重なった印を押してコピーする。
+          <span lang="my">API key ၏ ညာဘက်ရှိ လေးထောင့်နှစ်ခု ထပ်နေသော ပုံကို နှိပ်ပြီး ကူးယူ (copy) ပါ။</span></li>
+        <li>このアプリに戻り、下の欄を長押しして貼り付け、「登録する」を押す。
+          <span lang="my">ဤအက်ပ်သို့ ပြန်လာပြီး အောက်က အကွက်ကို ဖိထားကာ ကူးထည့် (paste) ပါ။ ပြီးလျှင် “登録する” ကို နှိပ်ပါ။</span></li>
+      </ol>
+      <p class="warn">キーは他の人に見せない、渡さない。お金を払う設定やカードの登録はしない。使えるのは18歳以上の人だけです。
+        <span lang="my">API key ကို အခြားသူအား မပြပါနှင့်၊ မပေးပါနှင့်။ ငွေပေးချေမှု သို့မဟုတ် ကတ်ကို မထည့်ပါနှင့်။ အသက် ၁၈ နှစ်နှင့်အထက် လူများသာ သုံးနိုင်ပါသည်။</span></p>
+    </details>
     <label for="key">Gemini APIキー</label>
     <input type="password" id="key" autocomplete="off" autocapitalize="off" spellcheck="false" required>
     <p id="key-msg" role="status"></p>
-    <button class="btn" id="key-save">登録する</button>
-    <button class="btn sub" id="key-close" type="button">閉じる</button>
+    <button class="btn" id="key-save">登録する<span lang="my">မှတ်ပုံတင်ရန်</span></button>
+    <button class="btn sub" id="key-close" type="button">閉じる<span lang="my">ပိတ်ရန်</span></button>
     <button class="cancel" id="key-delete" type="button">この端末からキーを消す</button>
-    <p class="note">キーはこの端末の中にだけ保存され、Google以外には送られません。人に貸す端末や共用の端末には登録しないでください。</p>
-    <p class="note">無料枠では、話した内容や写真がGoogleの製品改善に使われます。個人情報や身分証の写真は入れないでください。会話の履歴はこのアプリに残りません。</p>
+    <p class="note">キーはこの端末の中にだけ保存され、Google以外には送られません。人に貸す端末や共用の端末には登録しないでください。
+      <span lang="my">API key ကို ဤဖုန်းထဲတွင်သာ သိမ်းထားပါသည်။ Google မှလွဲ၍ အခြားသို့ မပို့ပါ။</span></p>
+    <p class="note">無料枠では、話した内容や写真がGoogleの製品改善に使われます。個人情報や身分証の写真は入れないでください。会話の履歴はこのアプリに残りません。
+      <span lang="my">အခမဲ့သုံးလျှင် ပြောသော စကားနှင့် ဓာတ်ပုံများကို Google က ၎င်း၏ ဝန်ဆောင်မှု တိုးတက်စေရန် အသုံးပြုပါသည်။ ကိုယ်ရေးအချက်အလက်နှင့် မှတ်ပုံတင်ဓာတ်ပုံများကို မထည့်ပါနှင့်။</span></p>
   </form>
 </dialog>
 <audio id="player" playsinline></audio>
-<script src="gemini.js?v=3"></script>
-<script src="app.js?v=3"></script>
-<script src="study.js?v=3"></script>
+<script src="gemini.js?v=4"></script>
+<script src="app.js?v=4"></script>
+<script src="study.js?v=4"></script>
 </body>
 </html>
