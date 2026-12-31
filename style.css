@@ -103,3 +103,6 @@ dialog[open] { display: flex; flex-direction: column; }
 .opt.ng { background: var(--alert); border-color: var(--alert); color: #fff; }
 .judge { margin: 0; text-align: center; font-weight: 700; color: #1f6b4a; }
 .judge.bad { color: var(--alert); }
+.voices { display: flex; gap: 10px; margin: 12px 0 4px; }
+.speak { flex: 1; min-height: 54px; padding: 0 8px; border-radius: 27px; background: var(--my); color: var(--my-ink); font-weight: 700; }
+.speak.sub { background: var(--surface); color: var(--ink); border: 1px solid var(--muted); font-weight: 400; }

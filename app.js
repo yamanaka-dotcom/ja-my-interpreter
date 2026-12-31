@@ -66,7 +66,7 @@
     if (lang === 'ja' || lang === 'my') n.lang = lang;
     return n;
   }
-  function card(item) {
+  function card(item, voices) {
     var c = el('article', 'card from-' + item.from);
     c.appendChild(el('span', 'tag', DIRECTION[item.from]));
     c.appendChild(el('p', 'orig', item.original, item.from));
@@ -80,7 +80,15 @@
       p.textContent = item.translation; p.lang = item.to;
       $('show').showModal();
     };
-    acts.appendChild(play); acts.appendChild(big);
+    if (voices) { // 文字ページ：訳と元の文を、大きなボタンで発声する
+      var source = { translation: item.original }, row = el('div', 'voices');
+      var orig = el('button', 'speak sub', '元の文を発声');
+      play.className = 'speak'; play.textContent = '訳を発声';
+      orig.onclick = function () { if (state === 'idle') say(source); };
+      row.appendChild(play); row.appendChild(orig);
+      c.appendChild(row);
+    } else acts.appendChild(play);
+    acts.appendChild(big);
     c.appendChild(acts);
     return c;
   }
@@ -264,7 +272,7 @@
     set('text'); $('go').disabled = true; status('翻訳しています…');
     try {
       // ミャンマー文字が含まれていればミャンマー語とみなす
-      $('text-out').appendChild(card(await rpc('translateText', { from: /[\u1000-\u109F]/.test(text) ? 'my' : 'ja', text: text })));
+      $('text-out').appendChild(card(await rpc('translateText', { from: /[\u1000-\u109F]/.test(text) ? 'my' : 'ja', text: text }), true));
       status();
     } catch (e) { status(e.message, true); }
     set('idle'); $('go').disabled = false;
