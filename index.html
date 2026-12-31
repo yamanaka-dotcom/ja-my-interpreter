@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://generativelanguage.googleapis.com; img-src 'self' data: blob:; media-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d4f73">
+<title>日本語⇔ミャンマー語 通訳</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="機能">
+  <button role="tab" id="tab-voice" aria-controls="voice" aria-selected="true">音声</button>
+  <button role="tab" id="tab-photo" aria-controls="photo" aria-selected="false">写真</button>
+  <button role="tab" id="tab-text" aria-controls="text" aria-selected="false">文字</button>
+  <button id="open-settings">設定</button>
+</nav>
+
+<main>
+  <section id="voice" role="tabpanel" aria-labelledby="tab-voice">
+    <div class="bar">
+      <label><input type="checkbox" id="auto" checked>訳を自動で読み上げる</label>
+      <button id="clear" hidden>会話を消す</button>
+    </div>
+    <div class="scroll log" id="log">
+      <div class="empty" id="empty">
+        <p>話す人の言語のボタンを押して話し、終わったらもう一度押してください。</p>
+        <p lang="my">မိမိပြောမည့် ဘာသာစကားခလုတ်ကို နှိပ်ပြီး ပြောပါ။ ပြီးလျှင် ထပ်နှိပ်ပါ။</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="photo" role="tabpanel" aria-labelledby="tab-photo" hidden>
+    <div class="scroll">
+      <div class="row">
+        <button class="btn" id="shoot">写真を撮る</button>
+        <button class="btn sub" id="pick">写真を選ぶ</button>
+      </div>
+      <input type="file" id="camera" accept="image/*" capture="environment" hidden>
+      <input type="file" id="library" accept="image/*" hidden>
+      <div class="empty" id="photo-empty"><p>書類、看板、メッセージ画面などの文字を読み取って訳します。日本語かミャンマー語かは自動で判別します。</p></div>
+      <img class="preview" id="preview" alt="翻訳する写真" hidden>
+      <div id="photo-out"></div>
+    </div>
+  </section>
+
+  <section id="text" role="tabpanel" aria-labelledby="tab-text" hidden>
+    <div class="scroll">
+      <textarea id="input" maxlength="3000" aria-label="翻訳する文字" placeholder="日本語またはミャンマー語を入力"></textarea>
+      <button class="btn" id="go" disabled>翻訳する</button>
+      <div id="text-out"></div>
+    </div>
+  </section>
+
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+
+  <div class="mics" id="mics">
+    <button class="mic ja" data-lang="ja"><span class="level"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      <b>日本語</b><small></small></button>
+    <button class="mic my" data-lang="my" lang="my"><span class="level"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      <b>မြန်မာစကား</b><small></small></button>
+    <button class="cancel" id="cancel" hidden>録音を取り消す</button>
+  </div>
+</main>
+
+<dialog id="show" aria-label="大きく表示">
+  <div class="big" id="big"><p></p></div>
+  <div class="bigbar">
+    <button class="btn sub" id="flip">上下を反転</button>
+    <button class="btn" id="close">閉じる</button>
+  </div>
+</dialog>
+<dialog id="settings" aria-labelledby="settings-title">
+  <form class="sheet" id="key-form" autocomplete="off">
+    <h1 id="settings-title">設定</h1>
+    <p id="key-state"></p>
+    <label for="key">Gemini APIキー</label>
+    <input type="password" id="key" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+    <p id="key-msg" role="status"></p>
+    <button class="btn" id="key-save">登録する</button>
+    <button class="btn sub" id="key-close" type="button">閉じる</button>
+    <button class="cancel" id="key-delete" type="button">この端末からキーを消す</button>
+    <p class="note">キーはこの端末の中にだけ保存され、Google以外には送られません。人に貸す端末や共用の端末には登録しないでください。</p>
+    <p class="note">無料枠では、話した内容や写真がGoogleの製品改善に使われます。個人情報や身分証の写真は入れないでください。会話の履歴はこのアプリに残りません。</p>
+  </form>
+</dialog>
+<audio id="player" playsinline></audio>
+<script src="gemini.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
