@@ -11,13 +11,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <nav aria-label="機能">
   <button role="tab" id="tab-voice" aria-controls="voice" aria-selected="true">音声</button>
   <button role="tab" id="tab-photo" aria-controls="photo" aria-selected="false">写真</button>
   <button role="tab" id="tab-text" aria-controls="text" aria-selected="false">文字</button>
+  <button role="tab" id="tab-study" aria-controls="study" aria-selected="false">勉強</button>
   <button id="open-settings">設定</button>
 </nav>
 
@@ -57,6 +58,21 @@
     </div>
   </section>
 
+  <section id="study" role="tabpanel" aria-labelledby="tab-study" hidden>
+    <div class="scroll">
+      <div class="seg" role="group" aria-label="学ぶ言葉">
+        <button data-learn="my">ミャンマー語を学ぶ</button>
+        <button data-learn="ja" lang="my">ဂျပန်စာ လေ့လာရန်</button>
+      </div>
+      <select id="study-set" aria-label="分野"></select>
+      <div class="seg" role="group" aria-label="学び方">
+        <button data-mode="card"></button>
+        <button data-mode="quiz"></button>
+      </div>
+      <div id="study-body"></div>
+    </div>
+  </section>
+
   <div class="status" id="status" role="status" aria-live="polite"></div>
 
   <div class="mics" id="mics">
@@ -92,7 +108,8 @@
   </form>
 </dialog>
 <audio id="player" playsinline></audio>
-<script src="gemini.js"></script>
-<script src="app.js"></script>
+<script src="gemini.js?v=2"></script>
+<script src="app.js?v=2"></script>
+<script src="study.js?v=2"></script>
 </body>
 </html>

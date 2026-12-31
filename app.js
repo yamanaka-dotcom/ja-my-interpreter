@@ -36,14 +36,14 @@
     var p = player.play();
     if (p) p.catch(function () { unlocked = false; });
   }
-  function stopAudio() { playToken++; player.pause(); }
+  function stopAudio() { playToken++; player.pause(); if (window.speechSynthesis) speechSynthesis.cancel(); }
   function say(item) {
     unlock();
     player.pause();
     var token = ++playToken;
     status('読み上げを準備しています…');
     if (!item.audio) {
-      item.audio = rpc('speak', { text: item.translation });
+      item.audio = item.load ? item.load() : rpc('speak', { text: item.translation });
       item.audio.catch(function () { item.audio = null; });
     }
     return item.audio.then(function (a) {
@@ -306,6 +306,7 @@
       $('mics').hidden = tab.id !== 'tab-voice';
     };
   });
+  window.App = { say: say, rpc: rpc, stopAudio: stopAudio }; // 勉強ページ（study.js）が使う
   render();
   if (!Gemini.hasKey()) openSettings();
 })();
